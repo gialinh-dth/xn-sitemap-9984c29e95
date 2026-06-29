@@ -146,6 +146,35 @@
   .fld.warn textarea{border-color:rgba(240,68,56,.4);background:rgba(240,68,56,.03)}
   .fld.fix>label{color:#0a8a4e}
   .fld.fix textarea{border-color:rgba(18,183,106,.4);background:rgba(18,183,106,.03)}
+
+  /* view nav */
+  .vnav{display:flex;gap:6px;padding:14px 24px 0;max-width:1280px;margin:0 auto;flex-wrap:wrap}
+  .vtab{font-family:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--gray-100);color:var(--muted);padding:10px 18px;border-radius:10px;cursor:pointer;transition:.12s}
+  .vtab.active{background:#fff;color:var(--blue-500);border-color:var(--blue-500);box-shadow:0 2px 0 var(--blue-500) inset}
+  /* dashboard */
+  .dwrap{display:flex;flex-direction:column;gap:20px}
+  .dsec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+  .dsec h2{margin:0 0 3px;font-size:16px;font-weight:600;color:var(--blue-900)}
+  .dsec .csub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+  .kpis2{display:flex;flex-wrap:wrap;gap:12px}
+  .kbox{flex:1;min-width:120px;background:var(--gray-100);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kbox .kn{font-size:24px;font-weight:700;color:var(--blue-500);line-height:1.1}
+  .kbox .kl{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .kbox.g .kn{color:var(--done)}.kbox.a .kn{color:var(--prog)}.kbox.r .kn{color:var(--block)}.kbox.n .kn{color:var(--gray-700)}
+  table.dt{width:100%;border-collapse:collapse;font-size:13px}
+  table.dt th,table.dt td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+  table.dt th{background:var(--blue-700);color:#fff;font-weight:600;font-size:12px}
+  table.dt td:first-child,table.dt th:first-child{text-align:left;font-weight:500}
+  table.dt tfoot td{background:var(--blue-900);color:#fff;font-weight:700}
+  .bar{height:9px;border-radius:6px;background:var(--gray-200);overflow:hidden;display:flex;min-width:90px}
+  .bar i{height:100%;display:block}
+  .crrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .crrow:last-child{border:none}
+  .crrow .cc{color:var(--blue-700);font-weight:600;font-family:"SFMono-Regular",Consolas,monospace;font-size:11.5px;white-space:nowrap}
+  .crrow .ct{flex:1}
+  .pri-Critical{color:var(--block);font-weight:700} .pri-High{color:#b9770a;font-weight:600}
+  .gp{margin-top:6px} .gp summary{cursor:pointer;font-weight:600;font-size:13px;padding:8px 0;color:var(--blue-700)}
+  .gp summary .gc{color:var(--muted);font-weight:400;font-size:12px}
 </style>
 </head>
 <body>
@@ -161,6 +190,12 @@
   </div>
 </header>
 
+<nav class="vnav">
+  <button class="vtab active" data-v="sitemap" onclick="switchView('sitemap')">🧭 Sitemap task (đội nhóm)</button>
+  <button class="vtab" data-v="dash" onclick="switchView('dash')">📊 Báo cáo toàn trình (sếp)</button>
+</nav>
+
+<div id="view-sitemap">
 <div class="controls">
   <input id="q" placeholder="🔍 Tìm task theo từ khoá...">
   <select id="fpic">
@@ -189,6 +224,9 @@
   <div class="trunk"></div>
   <div class="branches" id="branches"></div>
 </div>
+</div><!-- /view-sitemap -->
+
+<div id="view-dash" class="wrap" style="display:none"></div>
 
 <footer>
   <div class="note">
@@ -461,6 +499,97 @@ function resetAll(){
 document.getElementById("ov").addEventListener("click",e=>{ if(e.target.id==="ov") closeM(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeM(); });
 ["q","fpic","fstatus"].forEach(id=>document.getElementById(id).addEventListener("input",applyFilter));
+
+const CR_DATA = [{"code": "LABCR-211", "title": "LAB | Tự động hiển thị CSF trên Ecom trên luồng tạo đơn LMTN theo danh sách SKU áp dụng", "func": "Đặt hàng & Tạo đơn", "pri": "Critical", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-208", "title": "LAB|Điều chỉnh logic tính Incentive nhân sự Xét nghiệm theo nghiệp vụ vận hành thực tế", "func": "Incentive nhân sự", "pri": "Critical", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-178", "title": "LAB | Rà soát và cập nhật điểm chạm theo cấu hình Tổng đài mới", "func": "Vận hành & Hệ thống nền", "pri": "Critical", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "26-06-2026"}, {"code": "LABCR-176", "title": "LAB | Cảnh báo và báo cáo các ca trả kết quả xét nghiệm chậm SLA >24h", "func": "Trả kết quả", "pri": "Critical", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260624-lab"}, {"code": "LABCR-182", "title": "LAB | Xây dựng công cụ tạo đơn cọc Xét nghiệm cho Dược sĩ vệ tinh", "func": "Đặt hàng & Tạo đơn", "pri": "Critical", "st": "DONE", "nhom": "Done", "rel": "release/20260617-lab"}, {"code": "LABCR-196", "title": "LAB | Tối ưu quy trình lọc trùng SKU đối với các đơn đã thanh toán", "func": "Đặt hàng & Tạo đơn", "pri": "Critical", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-180", "title": "LAB | Đề xuất cơ chế hiển thị thưởng Xét nghiệm cho nhân sự", "func": "Incentive nhân sự", "pri": "Critical", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260701-lab"}, {"code": "LABCR-23", "title": "BU | AI đọc kết quả xét nghiệm", "func": "Trả kết quả", "pri": "Critical", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": ""}, {"code": "LABCR-199", "title": "Tự động nhắc hẹn và gán mã sku miễn phí cho khách hàng có KQXN dương tính (Trisure Procare & Carrier).", "func": "Ưu đãi & Chương trình KH", "pri": "Critical", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-213", "title": "LAB | Thiết lập chương trình FPTers và người thân để áp dụng scheme khuyến mãi nội bộ", "func": "Ưu đãi & Chương trình KH", "pri": "High", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-168", "title": "LAB | Bổ sung lựa chọn \"Ngay khi gửi kết quả\" cho luồng đọc kết quả xét nghiệm", "func": "Trả kết quả", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260701-lab"}, {"code": "LABCR-41", "title": "LAB | Xây dựng tool phục vụ luồng lấy mẫu tại nhà", "func": "Lấy mẫu", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": ""}, {"code": "LABCR-128", "title": "LAB | Xây dựng luồng điền tự động thông tin trên Consent Form đối với KH thực hiện các sku Trisure và Thalass Carrier", "func": "Lấy mẫu", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260617-lab"}, {"code": "LABCR-126", "title": "LAB | Cập nhật luồng hủy đơn trước khi điều dưỡng thực hiện lấy mẫu", "func": "Lấy mẫu", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260624-lab"}, {"code": "LABCR-154", "title": "LAB | Điều chỉnh template gửi ZNS/SMS cho luồng xác nhận thông tin đơn hàng xét nghiệm", "func": "Đặt hàng & Tạo đơn", "pri": "High", "st": "PO SIGNOFF", "nhom": "Đang làm", "rel": ""}, {"code": "LABCR-135", "title": "LAB | Tự động gán form kết quả rút gọn theo trạng thái KQ Spotmas 10", "func": "Trả kết quả", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260624-lab"}, {"code": "LABCR-179", "title": "LAB | Công cụ hỗ trợ in kết quả xét nghiệm tại TTTC/Nhà thuốc", "func": "Trả kết quả", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260624-lab"}, {"code": "LABCR-181", "title": "LAB | Cơ chế nhận diện KQXN bất thường ưu tiên xử lý cho Bác sĩ trên hệ thống Portal", "func": "Trả kết quả", "pri": "High", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": "release/20260624-lab"}, {"code": "LABCR-185", "title": "LAB | Xây dựng rule tự động áp dụng tiêu chí trả hàng dự án Xét nghiệm.", "func": "Vận hành & Hệ thống nền", "pri": "High", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-26", "title": "BU | Đặt lịch hẹn xét nghiệm", "func": "Đặt hàng & Tạo đơn", "pri": "Low", "st": "IMPLEMENTING", "nhom": "Đang làm", "rel": ""}, {"code": "LABCR-117", "title": "BU | Bác sĩ LC gọi tư vấn kết quả và upsale thuốc/ vaccine (Bán chéo)", "func": "Tư vấn & Bán chéo", "pri": "Low", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-31", "title": "BU | Subscription", "func": "Ưu đãi & Chương trình KH", "pri": "Low", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-21", "title": "BU | Lấy mẫu một phần tại điều dưỡng", "func": "Lấy mẫu", "pri": "Low", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-22", "title": "BU | Auto gợi ý mã SKU Long Châu khi upload chỉ định từ nơi khác", "func": "Tư vấn & Bán chéo", "pri": "Low", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-25", "title": "BU | Gõ triệu chứng bệnh gợi ý được các xét nghiệm nên làm", "func": "Tư vấn & Bán chéo", "pri": "Low", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-35", "title": "BU | Tư vấn xét nghiệm dựa trên lịch sử mua thuốc/bệnh từ Thuốc/Vaccine", "func": "Tư vấn & Bán chéo", "pri": "Low", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-92", "title": "LAB| Bổ sung cơ chế chỉnh giá tay trên hệ thống Xét Nghiệm", "func": "Đặt hàng & Tạo đơn", "pri": "Medium", "st": "PO SIGNOFF", "nhom": "Đang làm", "rel": "01-06-2026"}, {"code": "LABCR-104", "title": "LAB | Camera AI kiểm soát tuân thủ quy trình sau lấy mẫu", "func": "Lấy mẫu", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": "01-06-2026"}, {"code": "LABCR-44", "title": "LAB | Điều dưỡng | Tích hợp hiển thị song song danh sách màn hình chờ trên RSA VX và RSA lab và màn hình hiển thị thông tin tại khu vực chờ", "func": "Lấy mẫu", "pri": "Medium", "st": "PO SIGNOFF", "nhom": "Đang làm", "rel": "01-06-2026"}, {"code": "LABCR-102", "title": "LAB | Bổ sung tính năng đọc kết quả xét nghiệm bằng giọng nói (Text-to-Speech) trên Website/App", "func": "Trả kết quả", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-127", "title": "LAB | Tự động gửi SMS/ZNS nhắc lịch xét nghiệm D-2", "func": "Đặt hàng & Tạo đơn", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-65", "title": "LAB | Triển khai hợp đồng dịch vụ xét nghiệm cá nhân trên hệ thống", "func": "Đặt hàng & Tạo đơn", "pri": "Medium", "st": "PO PENDING", "nhom": "Chờ duyệt", "rel": ""}, {"code": "LABCR-84", "title": "LAB| Xây dựng Offline Tool vận hành khi hệ thống gặp lỗi", "func": "Vận hành & Hệ thống nền", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-197", "title": "LAB |Xây dựng luồng vận hành và tính phí \" Mẫu khẩn\" đối với sku trả KQ<24h", "func": "Lấy mẫu", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-198", "title": "Bổ sung các kết quả chưa có trên màn hình tra cứu", "func": "Trả kết quả", "pri": "Medium", "st": "DONE", "nhom": "Done", "rel": ""}, {"code": "LABCR-201", "title": "Tự động nhắc hẹn tái xét nghiệm đối với ca xét nghiệm bất thường", "func": "Trả kết quả", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}, {"code": "LABCR-177", "title": "Tích hợp gửi voucher PMH sau cuộc gọi trên Portal Bác sĩ", "func": "Tư vấn & Bán chéo", "pri": "Medium", "st": "OPEN", "nhom": "Chưa làm", "rel": ""}];
+const CR_FUNCS=["Đặt hàng & Tạo đơn","Lấy mẫu","Trả kết quả","Tư vấn & Bán chéo","Incentive nhân sự","Ưu đãi & Chương trình KH","Vận hành & Hệ thống nền"];
+const CR_NHOM=["Done","Đang làm","Chờ duyệt","Chưa làm"];
+const NHCOL={"Done":"var(--done)","Đang làm":"var(--prog)","Chờ duyệt":"var(--blue-500)","Chưa làm":"#9aa3ad","Đang tắc":"var(--block)"};
+const MANGS=["Quy trình","Hệ thống","MKT","Triển khai","Nhân sự"];
+const T_MANG={4:"Triển khai",5:"Quy trình",6:"Triển khai",7:"Nhân sự",8:"Quy trình",9:"Triển khai",10:"Quy trình",11:"Hệ thống",12:"Hệ thống",13:"Hệ thống",14:"MKT",15:"MKT",16:"MKT",17:"Hệ thống",18:"MKT",19:"MKT",20:"Quy trình",21:"MKT",22:"Quy trình",23:"Quy trình",24:"Hệ thống",25:"Hệ thống"};
+const T_NHOM={done:"Done",prog:"Đang làm",block:"Đang tắc",todo:"Chưa làm"};
+const T_TSTATES=["Done","Đang làm","Đang tắc","Chưa làm"];
+
+function switchView(v){
+  document.getElementById("view-sitemap").style.display = v==="sitemap"?"":"none";
+  document.getElementById("view-dash").style.display = v==="dash"?"":"none";
+  document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("active", b.dataset.v===v));
+  if(v==="dash") renderDash();
+}
+function miniBar(counts,order){
+  const tot=order.reduce((s,k)=>s+(counts[k]||0),0)||1;
+  return '<div class="bar">'+order.map(k=>`<i style="width:${(counts[k]||0)/tot*100}%;background:${NHCOL[k]}"></i>`).join("")+'</div>';
+}
+function renderDash(){
+  // CR rollups
+  const cf={}; CR_FUNCS.forEach(f=>cf[f]={Done:0,"Đang làm":0,"Chờ duyệt":0,"Chưa làm":0,tot:0});
+  CR_DATA.forEach(c=>{ if(!cf[c.func])return; cf[c.func][c.nhom]=(cf[c.func][c.nhom]||0)+1; cf[c.func].tot++; });
+  const crTot={Done:0,"Đang làm":0,"Chờ duyệt":0,"Chưa làm":0,tot:CR_DATA.length};
+  CR_DATA.forEach(c=>crTot[c.nhom]=(crTot[c.nhom]||0)+1);
+  // Task rollups by mảng
+  const tm={}; const mangSet=[...MANGS];
+  DATA.forEach(t=>{ const m=T_MANG[t.id]||"Khác"; if(!mangSet.includes(m))mangSet.push(m); });
+  mangSet.forEach(m=>tm[m]={Done:0,"Đang làm":0,"Đang tắc":0,"Chưa làm":0,tot:0});
+  DATA.forEach(t=>{ const m=T_MANG[t.id]||"Khác"; const n=T_NHOM[t.status]; tm[m][n]=(tm[m][n]||0)+1; tm[m].tot++; });
+  const tkTot={Done:0,"Đang làm":0,"Đang tắc":0,"Chưa làm":0,tot:DATA.length};
+  DATA.forEach(t=>{ const n=T_NHOM[t.status]; tkTot[n]=(tkTot[n]||0)+1; });
+
+  const pct=(a,b)=>b?Math.round(a/b*100)+"%":"-";
+  // KPI
+  let html=`<div class="dwrap">
+   <div class="dsec">
+     <h2>Tổng quan toàn trình</h2>
+     <div class="csub">Tổng hợp từ ${CR_DATA.length} CR hệ thống + ${DATA.length} đầu việc đội nhóm · cập nhật trực tiếp ở tab Sitemap hoặc file Excel master.</div>
+     <div class="kpis2">
+       <div class="kbox"><div class="kn">${CR_DATA.length}</div><div class="kl">Tổng CR hệ thống</div></div>
+       <div class="kbox g"><div class="kn">${crTot.Done}</div><div class="kl">CR Done</div></div>
+       <div class="kbox a"><div class="kn">${crTot["Đang làm"]}</div><div class="kl">CR Đang làm</div></div>
+       <div class="kbox n"><div class="kn">${crTot["Chưa làm"]}</div><div class="kl">CR Chưa làm</div></div>
+       <div class="kbox"><div class="kn">${DATA.length}</div><div class="kl">Đầu việc đội nhóm</div></div>
+       <div class="kbox g"><div class="kn">${tkTot.Done}</div><div class="kl">Việc Done</div></div>
+       <div class="kbox r"><div class="kn">${tkTot["Đang tắc"]}</div><div class="kl">Việc đang TẮC</div></div>
+     </div>
+   </div>`;
+
+  // Section I — CR theo chức năng
+  html+=`<div class="dsec"><h2>I. Hệ thống — CR theo chức năng</h2>
+    <div class="csub">37 CR phân theo 7 nhóm chức năng nghiệp vụ.</div>
+    <table class="dt"><thead><tr><th>Chức năng</th><th>Tổng</th><th>Done</th><th>Đang làm</th><th>Chờ duyệt</th><th>Chưa làm</th><th>% Done</th><th>Tiến độ</th></tr></thead><tbody>`;
+  CR_FUNCS.forEach(f=>{ const c=cf[f];
+    html+=`<tr><td>${f}</td><td>${c.tot}</td><td>${c.Done}</td><td>${c["Đang làm"]}</td><td>${c["Chờ duyệt"]}</td><td>${c["Chưa làm"]}</td><td><b style="color:var(--done)">${pct(c.Done,c.tot)}</b></td><td>${miniBar(c,CR_NHOM)}</td></tr>`;
+  });
+  html+=`</tbody><tfoot><tr><td>TỔNG CỘNG</td><td>${crTot.tot}</td><td>${crTot.Done}</td><td>${crTot["Đang làm"]}</td><td>${crTot["Chờ duyệt"]}</td><td>${crTot["Chưa làm"]}</td><td>${pct(crTot.Done,crTot.tot)}</td><td></td></tr></tfoot></table></div>`;
+
+  // Section II — theo mảng
+  html+=`<div class="dsec"><h2>II. Toàn trình theo mảng (đầu việc đội nhóm)</h2>
+    <div class="csub">22 đầu việc phân theo 5 mảng: Quy trình · Hệ thống · MKT · Triển khai · Nhân sự.</div>
+    <table class="dt"><thead><tr><th>Mảng</th><th>Tổng</th><th>Done</th><th>Đang làm</th><th>Đang tắc</th><th>Chưa làm</th><th>% Done</th><th>Tiến độ</th></tr></thead><tbody>`;
+  mangSet.forEach(m=>{ const c=tm[m]; if(!c.tot)return;
+    html+=`<tr><td>${m}</td><td>${c.tot}</td><td>${c.Done}</td><td>${c["Đang làm"]}</td><td>${c["Đang tắc"]}</td><td>${c["Chưa làm"]}</td><td><b style="color:var(--done)">${pct(c.Done,c.tot)}</b></td><td>${miniBar(c,T_TSTATES)}</td></tr>`;
+  });
+  html+=`</tbody><tfoot><tr><td>TỔNG CỘNG</td><td>${tkTot.tot}</td><td>${tkTot.Done}</td><td>${tkTot["Đang làm"]}</td><td>${tkTot["Đang tắc"]}</td><td>${tkTot["Chưa làm"]}</td><td>${pct(tkTot.Done,tkTot.tot)}</td><td></td></tr></tfoot></table></div>`;
+
+  // Section III — cần chú ý
+  const hotCR=CR_DATA.filter(c=>(c.pri==="Critical"||c.pri==="High")&&c.nhom==="Chưa làm");
+  const blkT=DATA.filter(t=>t.status==="block");
+  html+=`<div class="dsec"><h2>III. Cần chú ý / đang tắc</h2>
+    <div class="csub">CR ưu tiên cao chưa khởi động (${hotCR.length}) · đầu việc đang tắc (${blkT.length}).</div>
+    <b style="font-size:13px">🔴 CR ưu tiên cao còn "Chưa làm"</b>`;
+  html+= hotCR.length? hotCR.map(c=>`<div class="crrow"><span class="cc">${c.code}</span><span class="ct">${esc(c.title)}</span><span class="pri-${c.pri}">${c.pri}</span></div>`).join("") : `<div class="csub">Không có.</div>`;
+  html+=`<b style="font-size:13px;display:block;margin-top:14px">🚩 Đầu việc đội nhóm đang TẮC</b>`;
+  html+= blkT.length? blkT.map(t=>`<div class="crrow"><span class="ct">${esc(t.title)}</span><span class="badge b-pic ${t.pic}">${PICN[t.pic]}</span></div>`).join("") : `<div class="csub">Không có.</div>`;
+  html+=`</div>`;
+
+  // Section IV — chi tiết CR theo chức năng (expandable)
+  html+=`<div class="dsec"><h2>IV. Chi tiết CR theo chức năng</h2><div class="csub">Bấm để mở từng nhóm.</div>`;
+  CR_FUNCS.forEach(f=>{ const list=CR_DATA.filter(c=>c.func===f);
+    html+=`<details class="gp"><summary>${f} <span class="gc">(${list.length} CR)</span></summary>`;
+    list.forEach(c=>{ html+=`<div class="crrow"><span class="cc">${c.code}</span><span class="ct">${esc(c.title)}</span><span class="pill-st badge" style="background:${NHCOL[c.nhom]};color:#fff">${c.nhom}</span></div>`; });
+    html+=`</details>`;
+  });
+  html+=`</div></div>`;
+  document.getElementById("view-dash").innerHTML=html;
+}
+
 
 loadState();
 renderStats();
